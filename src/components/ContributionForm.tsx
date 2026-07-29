@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button, Input, Textarea, SectionTitle, Section } from "@/components/ui";
 import PaymentInfo from "./PaymentInfo";
 
 interface ContributionFormProps {
@@ -49,102 +50,65 @@ export default function ContributionForm({
     }
   };
 
+  const buttonLabel =
+    status === "submitting"
+      ? "Enviando..."
+      : status === "success"
+        ? "¡Gracias por tu aporte!"
+        : status === "error"
+          ? "Hubo un error, intentá de nuevo"
+          : "Confirmar aporte";
+
   return (
-    <section className="px-6 py-10 max-w-lg mx-auto w-full">
-      <h2
-        className="text-2xl md:text-3xl font-serif text-center mb-8"
-        style={{ fontFamily: "var(--font-playfair)" }}
-      >
-        Quiero contribuir
-      </h2>
+    <Section maxWidth="form">
+      <SectionTitle>Quiero contribuir</SectionTitle>
 
       <PaymentInfo />
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-        <div>
-          <label
-            className="block text-sm font-medium mb-1.5"
-            style={{ color: "var(--color-negro)" }}
-          >
-            Tu nombre
-          </label>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-            placeholder="Ej: María"
-            className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all duration-200 border border-[var(--color-crema-dark)] bg-white focus:ring-2 focus:ring-[var(--color-bordo)]"
-          />
-        </div>
+        <Input
+          label="Tu nombre"
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+          placeholder="Ej: María"
+        />
 
-        <div>
-          <label
-            className="block text-sm font-medium mb-1.5"
-            style={{ color: "var(--color-negro)" }}
-          >
-            Monto que transferiste
-          </label>
-          <div className="relative">
-            <span
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-sm"
-              style={{ color: "var(--color-warm-gray)" }}
-            >
-              $
-            </span>
-            <input
-              type="number"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              required
-              min="1"
-              placeholder="10000"
-              className="w-full pl-8 pr-4 py-3 rounded-xl text-sm outline-none transition-all duration-200 border border-[var(--color-crema-dark)] bg-white focus:ring-2 focus:ring-[var(--color-bordo)]"
-            />
-          </div>
-        </div>
+        <Input
+          label="Monto que transferiste"
+          type="number"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          required
+          min={1}
+          placeholder="10000"
+          prefix="$"
+        />
 
-        <div>
-          <label
-            className="block text-sm font-medium mb-1.5"
-            style={{ color: "var(--color-negro)" }}
-          >
-            Mensaje{" "}
-            <span style={{ color: "var(--color-warm-light)" }}>(opcional)</span>
-          </label>
-          <textarea
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Un mensajito para Lu..."
-            rows={3}
-            className="w-full px-4 py-3 rounded-xl text-sm outline-none resize-none transition-all duration-200 border border-[var(--color-crema-dark)] bg-white focus:ring-2 focus:ring-[var(--color-bordo)]"
-          />
-        </div>
+        <Textarea
+          label="Mensaje"
+          hint="(opcional)"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder="Un mensajito para Lu..."
+          rows={3}
+        />
 
-        <button
+        <Button
           type="submit"
+          fullWidth
           disabled={status === "submitting"}
-          className="w-full py-3.5 rounded-full text-white font-medium transition-all duration-300 hover:opacity-90 disabled:opacity-50"
-          style={{ background: "var(--color-bordo)" }}
         >
-          {status === "submitting"
-            ? "Enviando..."
-            : status === "success"
-              ? "¡Gracias por tu aporte!"
-              : status === "error"
-                ? "Hubo un error, intentá de nuevo"
-                : "Confirmar aporte"}
-        </button>
+          {buttonLabel}
+        </Button>
 
         {status === "success" && (
-          <p
-            className="text-center text-sm animate-fade-in-up"
-            style={{ color: "var(--color-bordo)" }}
-          >
+          <p className="text-center text-sm animate-fade-in-up text-[var(--color-rosa)]">
             Tu mensaje va a aparecer en el muro
           </p>
         )}
       </form>
-    </section>
+    </Section>
   );
 }

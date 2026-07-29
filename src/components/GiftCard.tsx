@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { Gift } from "@/types";
+import { formatPrice } from "@/lib/utils";
+import { Badge } from "@/components/ui";
 
 interface GiftCardProps {
   gift: Gift;
@@ -10,24 +12,15 @@ interface GiftCardProps {
 }
 
 export default function GiftCard({ gift, isUnlocked, index }: GiftCardProps) {
-  const formatPrice = (price: number) =>
-    new Intl.NumberFormat("es-AR", {
-      style: "currency",
-      currency: "ARS",
-      maximumFractionDigits: 0,
-    }).format(price);
-
   return (
     <a
       href={gift.link}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group block rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-lg opacity-0 animate-fade-in-up stagger-${index + 1}`}
+      className={`group block rounded-[var(--radius-card)] overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-lg opacity-0 animate-fade-in-up stagger-${index + 1} bg-white border`}
       style={{
-        background: "#FFFFFF",
-        border: isUnlocked
-          ? "2px solid var(--color-bordo)"
-          : "2px solid transparent",
+        borderColor: isUnlocked ? "var(--color-rosa)" : "var(--color-border)",
+        borderWidth: isUnlocked ? "2px" : "1px",
       }}
     >
       <div className="relative aspect-square overflow-hidden">
@@ -35,35 +28,26 @@ export default function GiftCard({ gift, isUnlocked, index }: GiftCardProps) {
           src={gift.image}
           alt={gift.name}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-all duration-500 group-hover:scale-105 grayscale"
           sizes="(max-width: 768px) 100vw, 50vw"
         />
         {isUnlocked && (
-          <div
-            className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-white text-sm animate-scale-in"
-            style={{ background: "var(--color-bordo)" }}
-          >
-            ✓
+          <div className="absolute top-3 right-3">
+            <Badge>✓</Badge>
           </div>
         )}
       </div>
       <div className="p-5">
         <h3
-          className="font-serif text-lg mb-1"
+          className="text-lg mb-1 text-[var(--color-negro)]"
           style={{ fontFamily: "var(--font-playfair)" }}
         >
           {gift.name}
         </h3>
-        <p
-          className="text-lg font-medium"
-          style={{ color: "var(--color-bordo)" }}
-        >
+        <p className="text-lg font-medium text-[var(--color-rosa)]">
           {formatPrice(gift.price)}
         </p>
-        <p
-          className="text-xs mt-2 flex items-center gap-1 transition-colors group-hover:underline"
-          style={{ color: "var(--color-warm-gray)" }}
-        >
+        <p className="text-xs mt-2 text-[var(--color-gris)] group-hover:underline">
           Ver producto →
         </p>
       </div>

@@ -1,34 +1,37 @@
 "use client";
 
+import { Label, Nebulosa } from "@/components/ui";
+
 export default function Hero() {
   return (
-    <section className="text-center py-16 px-6 animate-fade-in">
-      <p
-        className="text-sm uppercase tracking-[0.3em] mb-4"
-        style={{ color: "var(--color-bordo)" }}
-      >
-        entre todos le hacemos
-      </p>
-      <h1
-        className="text-5xl md:text-7xl font-serif leading-tight mb-6"
-        style={{ fontFamily: "var(--font-playfair)" }}
-      >
-        Un regalito
-        <br />
-        <span style={{ color: "var(--color-bordo)" }}>para Lu</span>
+    <section className="relative text-center py-20 md:py-28 px-6 animate-fade-in overflow-hidden">
+      <Nebulosa color="rosa" position="top-right" size="lg" />
+      <Nebulosa color="azul" position="bottom-left" size="lg" />
+
+      <Label className="mb-6">entre todos le hacemos</Label>
+
+      <h1 className="leading-none mb-8">
+        <span
+          className="block text-[48px] md:text-[56px] text-[#D94F8A]"
+          style={{ fontFamily: "var(--font-dancing)" }}
+        >
+          un regalito
+        </span>
+        <span
+          className="block text-[56px] md:text-[72px] font-semibold text-[#1A1A1A] mt-1"
+          style={{ fontFamily: "var(--font-playfair)" }}
+        >
+          para Lu
+        </span>
       </h1>
-      <p
-        className="text-lg md:text-xl max-w-md mx-auto leading-relaxed"
-        style={{ color: "var(--color-warm-gray)" }}
-      >
+
+      <p className="text-lg md:text-xl max-w-md mx-auto leading-relaxed text-[#8A7E72]">
         Juntamos entre todos para hacerle un regalo especial.
         <br />
         Dejá tu aporte y un mensajito.
       </p>
-      <div
-        className="mt-8 w-24 h-[2px] mx-auto"
-        style={{ background: "var(--color-bordo)" }}
-      />
+
+      <div className="mt-10 w-20 h-[2px] mx-auto bg-[#D94F8A]" />
     </section>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PAYMENT_ALIAS, PAYMENT_BANK } from "@/data/gifts";
+import { Button, Card, Label } from "@/components/ui";
 
 export default function PaymentInfo() {
   const [copied, setCopied] = useState(false);
@@ -13,36 +14,18 @@ export default function PaymentInfo() {
   };
 
   return (
-    <div
-      className="rounded-2xl p-6 text-center animate-fade-in-up"
-      style={{ background: "var(--color-crema-dark)" }}
-    >
+    <Card variant="glass" padding="lg" className="text-center animate-fade-in-up">
+      <Label className="mb-3">Transferí a</Label>
       <p
-        className="text-sm uppercase tracking-[0.2em] mb-3"
-        style={{ color: "var(--color-warm-gray)" }}
-      >
-        Transferí a
-      </p>
-      <p
-        className="text-2xl font-serif mb-1"
+        className="text-2xl mb-1 text-[var(--color-negro)]"
         style={{ fontFamily: "var(--font-playfair)" }}
       >
         {PAYMENT_ALIAS}
       </p>
-      <p className="text-sm mb-4" style={{ color: "var(--color-warm-gray)" }}>
-        {PAYMENT_BANK}
-      </p>
-      <button
-        onClick={handleCopy}
-        className="px-6 py-2.5 rounded-full text-sm font-medium text-white transition-all duration-300"
-        style={{
-          background: copied
-            ? "var(--color-warm-gray)"
-            : "var(--color-bordo)",
-        }}
-      >
+      <p className="text-sm mb-4 text-[var(--color-gris)]">{PAYMENT_BANK}</p>
+      <Button onClick={handleCopy} variant={copied ? "outline" : "filled"}>
         {copied ? "¡Copiado!" : "Copiar alias"}
-      </button>
-    </div>
+      </Button>
+    </Card>
   );
 }

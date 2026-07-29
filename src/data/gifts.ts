@@ -2,20 +2,44 @@ import { Gift } from "@/types";
 
 export const gifts: Gift[] = [
   {
-    id: "anorak-zara",
-    name: "Anorak Zara",
-    price: 165990,
-    image: "/gifts/descarga.jfif",
-    link: "https://www.zara.com/ar/en/short-water-repellent-windproof-puffer-anorak-p03046227.html?v1=546003996",
+    id: "campera",
+    name: "Campera",
+    price: 100000,
+    image: "/gifts/placeholder.jpg",
+    link: "#",
     emoji: "🧥",
   },
   {
-    id: "regalo-2",
-    name: "Regalo sorpresa",
-    price: 85000,
+    id: "pantalon",
+    name: "Pantalón",
+    price: 80000,
     image: "/gifts/placeholder.jpg",
     link: "#",
-    emoji: "🎁",
+    emoji: "👖",
+  },
+  {
+    id: "cepillo",
+    name: "Cepillo",
+    price: 50000,
+    image: "/gifts/placeholder.jpg",
+    link: "#",
+    emoji: "💆",
+  },
+  {
+    id: "serum",
+    name: "Serum",
+    price: 40000,
+    image: "/gifts/placeholder.jpg",
+    link: "#",
+    emoji: "✨",
+  },
+  {
+    id: "malla",
+    name: "Malla",
+    price: 60000,
+    image: "/gifts/placeholder.jpg",
+    link: "#",
+    emoji: "👙",
   },
 ];
 
@@ -27,11 +51,10 @@ export function getTotalGoal(): number {
 }
 
 export function getUnlockedGifts(total: number): string[] {
-  const sorted = [...gifts].sort((a, b) => a.price - b.price);
   const unlocked: string[] = [];
   let accumulated = 0;
 
-  for (const gift of sorted) {
+  for (const gift of gifts) {
     accumulated += gift.price;
     if (total >= accumulated) {
       unlocked.push(gift.id);

@@ -1,6 +1,7 @@
 "use client";
 
 import { gifts, getTotalGoal, getUnlockedGifts } from "@/data/gifts";
+import { formatPrice } from "@/lib/utils";
 
 interface ProgressBarProps {
   total: number;
@@ -10,10 +11,8 @@ export default function ProgressBar({ total }: ProgressBarProps) {
   const goal = getTotalGoal();
   const percentage = Math.min((total / goal) * 100, 100);
   const unlocked = getUnlockedGifts(total);
-  const sorted = [...gifts].sort((a, b) => a.price - b.price);
-
   let accumulated = 0;
-  const milestones = sorted.map((gift) => {
+  const milestones = gifts.map((gift) => {
     accumulated += gift.price;
     return {
       ...gift,
@@ -23,37 +22,27 @@ export default function ProgressBar({ total }: ProgressBarProps) {
     };
   });
 
-  const formatPrice = (price: number) =>
-    new Intl.NumberFormat("es-AR", {
-      style: "currency",
-      currency: "ARS",
-      maximumFractionDigits: 0,
-    }).format(price);
-
   return (
-    <section className="px-6 py-10 max-w-2xl mx-auto w-full animate-fade-in-up">
+    <section className="px-6 py-12 max-w-2xl mx-auto w-full animate-fade-in-up">
       <div className="text-center mb-6">
         <p
-          className="text-3xl md:text-4xl font-serif"
+          className="text-4xl md:text-5xl text-[#D94F8A]"
           style={{ fontFamily: "var(--font-playfair)" }}
         >
           {formatPrice(total)}
         </p>
-        <p className="text-sm mt-1" style={{ color: "var(--color-warm-gray)" }}>
+        <p className="text-base mt-2 text-[#8A7E72]">
           recaudados de {formatPrice(goal)}
         </p>
       </div>
 
       <div className="relative">
-        <div
-          className="h-3 rounded-full overflow-hidden"
-          style={{ background: "var(--color-crema-dark)" }}
-        >
+        <div className="h-3 rounded-full overflow-hidden bg-[var(--color-border)]">
           <div
             className="h-full rounded-full animate-fill-bar transition-all duration-1000"
             style={{
               width: `${percentage}%`,
-              background: `linear-gradient(90deg, var(--color-bordo), var(--color-bordo-light))`,
+              background: "var(--gradient-bar)",
             }}
           />
         </div>
@@ -80,16 +69,13 @@ export default function ProgressBar({ total }: ProgressBarProps) {
                 className="text-xs font-medium"
                 style={{
                   color: milestone.isUnlocked
-                    ? "var(--color-bordo)"
-                    : "var(--color-warm-light)",
+                    ? "var(--color-rosa)"
+                    : "var(--color-gris)",
                 }}
               >
                 {formatPrice(milestone.price)}
               </span>
-              <span
-                className="text-[11px] mt-0.5"
-                style={{ color: "var(--color-warm-gray)" }}
-              >
+              <span className="text-[var(--size-metadata)] mt-0.5 text-[var(--color-gris)]">
                 {milestone.name}
               </span>
             </div>

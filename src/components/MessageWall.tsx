@@ -1,6 +1,7 @@
 "use client";
 
 import { ContributionPublic } from "@/types";
+import { Card, SectionTitle, Section } from "@/components/ui";
 
 interface MessageWallProps {
   messages: ContributionPublic[];
@@ -10,35 +11,26 @@ export default function MessageWall({ messages }: MessageWallProps) {
   if (messages.length === 0) return null;
 
   return (
-    <section className="px-6 py-10 max-w-2xl mx-auto w-full">
-      <h2
-        className="text-2xl md:text-3xl font-serif text-center mb-8"
-        style={{ fontFamily: "var(--font-playfair)" }}
-      >
-        Mensajes para Lu
-      </h2>
+    <Section>
+      <SectionTitle>Mensajes para Lu</SectionTitle>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {messages.map((msg, i) => (
-          <div
+          <Card
             key={`${msg.name}-${msg.created_at}`}
-            className={`rounded-2xl p-5 opacity-0 animate-fade-in-up stagger-${(i % 5) + 1}`}
-            style={{ background: "#FFFFFF" }}
+            className={`opacity-0 animate-fade-in-up stagger-${(i % 5) + 1}`}
           >
-            <p
-              className="text-sm leading-relaxed mb-3"
-              style={{ color: "var(--color-negro)" }}
-            >
+            <p className="text-sm leading-relaxed mb-3 text-[var(--color-negro)]">
               &ldquo;{msg.message}&rdquo;
             </p>
             <p
-              className="text-xs font-medium"
-              style={{ color: "var(--color-bordo)" }}
+              className="text-xs italic text-[var(--color-rosa)]"
+              style={{ fontFamily: "var(--font-playfair)" }}
             >
               — {msg.name}
             </p>
-          </div>
+          </Card>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }
