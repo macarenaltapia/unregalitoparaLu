@@ -12,7 +12,7 @@ export default function MessageWall({ messages }: MessageWallProps) {
 
   return (
     <Section>
-      <SectionTitle>Mensajes para Lu</SectionTitle>
+      <SectionTitle>Mensajitos de cumpleaños</SectionTitle>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {messages.map((msg, i) => (
           <Card

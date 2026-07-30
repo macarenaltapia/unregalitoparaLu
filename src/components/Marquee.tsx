@@ -1,5 +1,5 @@
 export default function Marquee() {
-  const items = Array(8).fill("Un regalito para Lu ❤️").join("  ");
+  const items = Array(8).fill("3 de agosto de 2026").join("  |  ");
 
   return (
     <div

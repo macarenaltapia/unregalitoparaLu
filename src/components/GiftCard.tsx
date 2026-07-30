@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { Gift } from "@/types";
 import { formatPrice } from "@/lib/utils";
 import { Badge } from "@/components/ui";
@@ -17,19 +16,17 @@ export default function GiftCard({ gift, isUnlocked, index }: GiftCardProps) {
       href={gift.link}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group block rounded-[var(--radius-card)] overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-lg opacity-0 animate-fade-in-up stagger-${index + 1} bg-white border`}
+      className={`group block rounded-[var(--radius-card)] transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] opacity-0 animate-fade-in-up stagger-${index + 1} bg-white border`}
       style={{
         borderColor: isUnlocked ? "var(--color-rosa)" : "var(--color-border)",
         borderWidth: isUnlocked ? "2px" : "1px",
       }}
     >
-      <div className="relative aspect-square overflow-hidden">
-        <Image
+      <div className="relative aspect-square overflow-hidden rounded-t-[var(--radius-card)]">
+        <img
           src={gift.image}
           alt={gift.name}
-          fill
-          className="object-cover transition-all duration-500 group-hover:scale-105 grayscale"
-          sizes="(max-width: 768px) 100vw, 50vw"
+          className="w-full h-full object-cover grayscale"
         />
         {isUnlocked && (
           <div className="absolute top-3 right-3">

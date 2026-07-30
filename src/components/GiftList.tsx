@@ -10,21 +10,31 @@ interface GiftListProps {
 }
 
 const GAP = 20;
-const VISIBLE = 3;
+
+function getVisible() {
+  if (typeof window === "undefined") return 3;
+  if (window.innerWidth < 640) return 1;
+  if (window.innerWidth < 1024) return 2;
+  return 3;
+}
 
 export default function GiftList({ total }: GiftListProps) {
   const unlocked = getUnlockedGifts(total);
   const trackRef = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
   const [cardWidth, setCardWidth] = useState(0);
-  const maxOffset = Math.max(0, gifts.length - VISIBLE);
+  const [visible, setVisible] = useState(3);
+  const maxOffset = Math.max(0, gifts.length - visible);
 
   useEffect(() => {
     const measure = () => {
       const track = trackRef.current;
       if (!track) return;
-      const containerWidth = track.parentElement?.clientWidth ?? 0;
-      setCardWidth((containerWidth - GAP * (VISIBLE - 1)) / VISIBLE);
+      const v = getVisible();
+      setVisible(v);
+      const containerWidth = track.parentElement?.parentElement?.clientWidth ?? 0;
+      setCardWidth((containerWidth - GAP * (v - 1)) / v);
+      setOffset((prev) => Math.min(prev, Math.max(0, gifts.length - v)));
     };
     measure();
     window.addEventListener("resize", measure);
@@ -38,7 +48,7 @@ export default function GiftList({ total }: GiftListProps) {
 
   return (
     <Section>
-      <SectionTitle>Los regalos</SectionTitle>
+      <SectionTitle>La wishlist</SectionTitle>
 
       <div className="relative">
         {offset > 0 && (
@@ -53,7 +63,7 @@ export default function GiftList({ total }: GiftListProps) {
           </button>
         )}
 
-        <div className="overflow-hidden">
+        <div className="overflow-hidden px-10 -mx-10 pt-4 pb-10">
           <div
             ref={trackRef}
             className="flex transition-transform duration-500 ease-out"
@@ -66,7 +76,7 @@ export default function GiftList({ total }: GiftListProps) {
               <div
                 key={gift.id}
                 className="flex-shrink-0"
-                style={{ width: cardWidth > 0 ? `${cardWidth}px` : `calc((100% - ${GAP * (VISIBLE - 1)}px) / ${VISIBLE})` }}
+                style={{ width: cardWidth > 0 ? `${cardWidth}px` : `calc((100% - ${GAP * (visible - 1)}px) / ${visible})` }}
               >
                 <GiftCard
                   gift={gift}

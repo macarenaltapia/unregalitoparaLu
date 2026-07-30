@@ -15,7 +15,7 @@ export default function PaymentInfo() {
 
   return (
     <Card variant="glass" padding="lg" className="text-center animate-fade-in-up">
-      <Label className="mb-3">Transferí a</Label>
+      <Label className="mb-3">Transferí a este alias</Label>
       <p
         className="text-2xl mb-1 text-[var(--color-negro)]"
         style={{ fontFamily: "var(--font-playfair)" }}

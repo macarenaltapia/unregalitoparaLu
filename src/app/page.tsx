@@ -52,12 +52,12 @@ export default function Home() {
         </>
       )}
 
-      <ContributionForm onSuccess={fetchData} />
-
       <MessageWall messages={data.messages} />
 
+      <ContributionForm onSuccess={fetchData} />
+
       <footer className="text-center py-10 text-xs text-[#8A7E72]">
-        Hecho con cariño para Lu
+        03/08/2026
       </footer>
     </main>
   );

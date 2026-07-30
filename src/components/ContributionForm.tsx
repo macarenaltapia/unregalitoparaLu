@@ -60,8 +60,15 @@ export default function ContributionForm({
           : "Confirmar aporte";
 
   return (
-    <Section maxWidth="form">
-      <SectionTitle>Quiero contribuir</SectionTitle>
+    <Section maxWidth="form" id="contribuir">
+      <SectionTitle>¿Cómo participo?</SectionTitle>
+
+      <div className="mb-8 space-y-2 text-sm text-[var(--color-gris)]">
+        <p>1. Transferí el monto que quieras al alias de abajo</p>
+        <p>2. Completá tu nombre y cuánto mandaste</p>
+        <p>3. Dejale un mensajito a Lu (¡los va a leer todos!)</p>
+        <p className="pt-1">A medida que juntemos, vamos desbloqueando regalos 🎁</p>
+      </div>
 
       <PaymentInfo />
 
